@@ -19,7 +19,7 @@ jobs:
         run: flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       - name: Build Flatpak bundle
         run: |
-          flatpak-builder --user --install-deps-from=flathub --force-clean \
+          flatpak-builder --user --install-deps-from=flathub --force-clean --disable-rofiles-fuse \
             --repo=repo build-dir io.github.Linote.Linote.yml
           flatpak build-bundle repo Linote.flatpak io.github.Linote.Linote
       - name: Upload bundle as workflow artifact
