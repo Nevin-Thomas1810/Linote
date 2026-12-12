@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.Linote.Linote</id>
+  <name>Linote</name>
+  <summary>A calm, translucent, minimal notepad for Linux</summary>
+  <description>
+    <p>Linote is a frosted-glass notepad inspired by modern Windows Notepad: tabbed editing,
+    session restore, themes, Find &amp; Replace, a sidebar file converter (txt, Markdown, HTML,
+    PDF, DOCX, JSON and images) and a hidden typing test.</p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <launchable type="desktop-id">io.github.Linote.Linote.desktop</launchable>
+  <provides>
+    <binary>linote</binary>
+  </provides>
+  <url type="homepage">https://github.com/Nevin-Thomas1810/Linote</url>
+  <url type="bugtracker">https://github.com/Nevin-Thomas1810/Linote/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Nevin-Thomas1810/Linote/main/screenshot.png</image>
+      <caption>Linote — Midnight theme with the sidebar converter</caption>
+    </screenshot>
+  </screenshots>
+  <release version="1.0.0" date="2026-12-12">
+    <description>
+      <p>First packaged release: single-file Flatpak bundle with bundled Python, GTK 4,
+      PyGObject and Pillow — no pip install needed.</p>
+    </description>
+  </release>
+  <categories>
+    <category>Utility</category>
+    <category>TextEditor</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

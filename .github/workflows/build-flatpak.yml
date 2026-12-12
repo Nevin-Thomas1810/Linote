@@ -1,0 +1,32 @@
+name: Build Flatpak bundle
+
+# On a version tag (v1.0.0) this builds Linote.flatpak and attaches it
+# to the GitHub Release. Also runnable manually from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Flatpak bundle
+        run: |
+          flatpak-builder --user --install-deps-from=flathub --force-clean \
+            --repo=repo build-dir io.github.Linote.Linote.yml
+          flatpak build-bundle repo Linote.flatpak io.github.Linote.Linote
+      - name: Upload bundle as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Linote-flatpak
+          path: Linote.flatpak
+      - name: Attach bundle to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Linote.flatpak

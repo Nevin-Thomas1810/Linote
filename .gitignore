@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Flatpak build outputs — the downloadable is attached to GitHub Releases, not committed
+Linote.flatpak
+build-dir/
+repo/
+.flatpak-builder/

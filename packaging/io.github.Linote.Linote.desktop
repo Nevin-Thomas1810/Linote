@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Linote
+GenericName=Text Editor
+Comment=A calm, translucent notepad with a converter and a typing test
+Exec=linote %F
+Icon=io.github.Linote.Linote
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=notepad;editor;markdown;converter;types;
+StartupNotify=true
+StartupWMClass=io.github.Linote.Linote
+MimeType=text/plain;text/markdown;

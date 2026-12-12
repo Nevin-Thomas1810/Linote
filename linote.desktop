@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Linote
+GenericName=Text Editor
+Comment=A calm, translucent notepad with a converter and a typing test
+Exec=/home/binu/Documents/Linote/run.sh
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=notepad;editor;markdown;converter;types;
+StartupNotify=true

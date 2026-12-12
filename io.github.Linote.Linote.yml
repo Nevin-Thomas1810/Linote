@@ -1,0 +1,58 @@
+# Flatpak manifest for Linote.
+# Build a single-file, double-clickable bundle with:
+#   ./packaging/build-flatpak.sh
+# The bundle carries its own Python 3.12 + GTK 4 + PyGObject (from the
+# GNOME 49 runtime) and Pillow (below) — users never run pip.
+app-id: io.github.Linote.Linote
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: linote
+
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # A notepad must open/save the user's own files.
+  - --filesystem=home
+  - --own-name=org.atspi.AccessibilityRegistry
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  # Pillow (optional image converter in converter.py) — bundled, so users
+  # never `pip install Pillow`. Wheel must match the runtime's CPython 3.13.
+  - name: python3-pillow
+    buildsystem: simple
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/fc/c1/c6c423134229f2a221ee53f838d4be9d82bab86f7e2f8e75e47b6bf6cd77/pillow-11.3.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+        sha256: f0f5d8f4a08090c6d6d578351a2b91acf519a54986c055af27e7a93feae6d3f1
+    build-commands:
+      - python3 -m zipfile -e pillow-11.3.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl /app/lib/python3.13/site-packages/
+
+  - name: linote
+    buildsystem: simple
+    sources:
+      - type: file
+        path: main.py
+      - type: file
+        path: converter.py
+      - type: file
+        path: packaging/linote-launcher.sh
+      - type: file
+        path: packaging/io.github.Linote.Linote.desktop
+      - type: file
+        path: packaging/io.github.Linote.Linote.metainfo.xml
+      - type: file
+        path: packaging/io.github.Linote.Linote.svg
+      - type: file
+        path: packaging/io.github.Linote.Linote.png
+    build-commands:
+      - install -Dm644 main.py /app/share/linote/main.py
+      - install -Dm644 converter.py /app/share/linote/converter.py
+      - install -Dm755 linote-launcher.sh /app/bin/linote
+      - install -Dm644 io.github.Linote.Linote.desktop /app/share/applications/io.github.Linote.Linote.desktop
+      - install -Dm644 io.github.Linote.Linote.metainfo.xml /app/share/metainfo/io.github.Linote.Linote.metainfo.xml
+      - install -Dm644 io.github.Linote.Linote.svg /app/share/icons/hicolor/scalable/apps/io.github.Linote.Linote.svg
+      - install -Dm644 io.github.Linote.Linote.png /app/share/icons/hicolor/512x512/apps/io.github.Linote.Linote.png
